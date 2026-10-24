@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bokjimoa-20260930';
+const CACHE_NAME = 'bokjimoa-20261024';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

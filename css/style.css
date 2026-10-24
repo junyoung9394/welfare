@@ -323,3 +323,200 @@ img { max-width: 100%; display: block; }
 .share-text p { font-size: 0.82rem; color: #a16207; margin: 0; }
 .share-btn { background: #1a6fc4; color: #fff; border: none; border-radius: 8px; padding: 10px 20px; font-size: 0.88rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
 .share-btn:hover { background: #1558a0; }
+
+/* =====================================================================
+   2026.10 디자인 리프레시 레이어
+   - 기존 규칙 위에 덮어쓰는 방식 (포스트별 인라인 스타일도 토큰을 통해 함께 바뀜)
+   - 포스트 인라인 <style>보다 우선해야 하는 규칙은 html body 접두어로 우선순위를 높임
+   ===================================================================== */
+:root {
+  --primary: #3182f6;
+  --primary-dark: #1b64da;
+  --primary-light: #e8f3ff;
+  --accent: #3182f6;
+  --text: #191f28;
+  --text-sub: #6b7684;
+  --text-faint: #8b95a1;
+  --border: #e5e8eb;
+  --bg: #f6f7f9;
+  --white: #ffffff;
+  --soft: #f2f4f6;
+  --shadow: 0 1px 2px rgba(0,23,51,.04), 0 2px 12px rgba(0,23,51,.04);
+  --shadow-lg: 0 8px 28px rgba(0,23,51,.08);
+  --radius: 18px;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --hero-glow: #e8f3ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #4d94ff;
+    --primary-dark: #74abff;
+    --primary-light: #16263d;
+    --accent: #4d94ff;
+    --text: #f2f4f6;
+    --text-sub: #9ea7b1;
+    --text-faint: #7d8691;
+    --border: #2a2d34;
+    --bg: #101114;
+    --white: #1b1d22;
+    --soft: #262930;
+    --shadow: 0 1px 2px rgba(0,0,0,.3);
+    --shadow-lg: 0 8px 28px rgba(0,0,0,.4);
+    --hero-glow: #16263d;
+  }
+  body { background: var(--bg); }
+  html body .site-header { background: rgba(16,17,20,.8); border-color: var(--border); }
+  html body .calc-promo { background: #1b64da; }
+  html body .sidebar-card, html body .post-card, html body .cat-card,
+  html body .related-card, html body .result-card { background: var(--white); border-color: var(--border); }
+  html body .info-table th { background: var(--soft); }
+  html body .info-table tr:nth-child(even) td { background: transparent; }
+  html body .faq-q { background: var(--soft); }
+  html body .faq-item.open .faq-q { background: var(--primary-light); }
+  html body .step-num { background: var(--primary); }
+  html body .post-summary { background: var(--primary-light); border-color: transparent; }
+  html body .highlight-box { background: #2d2412; border-color: transparent; color: var(--text); }
+  html body .nav-dropdown-menu { background: var(--white); }
+  html body .search-box, html body .search-box input { background: var(--white); }
+  /* 포스트 인라인 스타일의 고정 글자색(#333/#444 등)이 다크 배경에서 안 보이는 문제 */
+  html body .post-wrap :is(p, li, td, .faq-a, .step-content, .step-content span),
+  html body .post-body :is(p, li, td) { color: #d1d6db; }
+  html body :is(.post-h1, .post-body h2, .post-body h3, .faq-q, .step-content strong) { color: var(--text); }
+}
+
+body {
+  font-family: var(--font);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+button, input, select, textarea { font-family: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+
+/* ── 헤더: 반투명 + 블러, 모바일은 가로 스크롤 내비 */
+.site-header {
+  background: rgba(255,255,255,.82);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  box-shadow: none;
+}
+.header-inner { gap: 16px; }
+.logo { color: var(--text); font-size: 1.1rem; letter-spacing: -0.03em; white-space: nowrap; flex-shrink: 0; }
+.logo-icon { font-size: 1.25rem; }
+.site-nav a { font-weight: 600; border-radius: 10px; white-space: nowrap; }
+.site-nav a:hover { background: var(--soft); color: var(--text); }
+.site-nav a.active { background: var(--primary-light); color: var(--primary); }
+html body .nav-dropdown-menu { border-radius: 14px; border-color: var(--border); box-shadow: var(--shadow-lg); padding: 6px; }
+html body .nav-dropdown-menu a { border-radius: 10px; }
+
+/* ── 히어로: 과한 그라데이션 대신 차분한 라이트 톤 */
+html body .hero {
+  background: radial-gradient(120% 140% at 50% 0%, var(--hero-glow) 0%, var(--bg) 70%);
+  color: var(--text);
+  padding: 72px 20px 56px;
+}
+html body .hero h1 { color: var(--text); font-weight: 800; letter-spacing: -0.04em; }
+html body .hero p { color: var(--text-sub); opacity: 1; }
+.search-box {
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--border), var(--shadow-lg);
+  padding: 6px;
+  gap: 6px;
+}
+.search-box input { padding: 12px 14px; background: transparent; }
+.search-box button { border-radius: 12px; background: var(--primary); padding: 12px 22px; }
+.search-box button:hover { background: var(--primary-dark); }
+html body .hero-tags a {
+  background: var(--white);
+  color: var(--text-sub);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+html body .hero-tags a:hover { color: var(--primary); border-color: var(--primary); background: var(--white); }
+
+/* ── 섹션 타이틀: 세로 막대 제거, 타이포로 위계 표현 */
+.section-title { font-size: 1.15rem; letter-spacing: -0.02em; }
+.section-title::before { display: none; }
+
+/* ── 카드류 */
+.cat-card, .post-card, .sidebar-card, html body .related-card, .result-card {
+  border-radius: var(--radius);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+.cat-card:hover, .post-card:hover, html body .related-card:hover {
+  border-color: var(--border);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+.cat-icon {
+  width: 52px; height: 52px; margin: 0 auto 10px;
+  display: grid; place-items: center;
+  border-radius: 16px; background: var(--soft);
+  font-size: 1.6rem;
+}
+.cat-name { font-size: .92rem; }
+.post-card { padding: 20px; gap: 16px; }
+.post-badge { border-radius: 14px; width: 52px; min-width: 52px; height: 52px; font-size: 1.4rem; background: var(--soft); }
+.post-category { letter-spacing: 0; font-size: .74rem; }
+.post-title { letter-spacing: -0.02em; font-size: 1.02rem; }
+.post-meta { color: var(--text-faint); }
+.sidebar-title { border-bottom: 1px solid var(--border); letter-spacing: -0.02em; }
+.pop-num { background: var(--soft); color: var(--text-sub); border-radius: 8px; }
+.pop-num.top3 { background: var(--primary); color: #fff; }
+.quick-link { border: 0; background: var(--soft); border-radius: 12px; font-weight: 600; }
+.quick-link:hover { background: var(--primary-light); }
+.notice-box { border-radius: 14px; border: 0; }
+
+/* ── 배너·버튼 */
+.banner-strip { background: var(--primary); }
+.btn-primary { border-radius: 14px; }
+#back-to-top { background: var(--text); box-shadow: var(--shadow-lg); }
+.share-cta { border-radius: 16px; border: 0; background: var(--soft); }
+.share-text strong { color: var(--text); }
+.share-text p { color: var(--text-sub); }
+.share-btn { background: var(--primary); border-radius: 12px; }
+
+/* ── 포스트 본문 (인라인 스타일 덮어쓰기) */
+html body .post-h1 { letter-spacing: -0.035em; line-height: 1.35; }
+html body .post-body { line-height: 1.8; }
+html body .post-body h2 { letter-spacing: -0.03em; border: 0; padding-left: 0; }
+html body .post-summary { border-radius: 16px; border: 0; border-left: 0; background: var(--primary-light); }
+html body .info-table { border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--border); border-collapse: separate; border-spacing: 0; }
+html body .info-table th { background: var(--soft); color: var(--text); font-weight: 700; }
+html body .info-table td { border-color: var(--border); }
+html body .info-table tr:nth-child(even) td { background: transparent; }
+html body .highlight-box { border-radius: 14px; border: 0; border-left: 0; }
+html body .faq-item { border-radius: 14px; border-color: var(--border); overflow: hidden; }
+html body .faq-q { background: var(--soft); }
+html body .step-num { background: var(--primary); }
+
+/* ── 푸터 */
+html body .site-footer { background: var(--white); color: var(--text-sub); border-top: 1px solid var(--border); }
+html body .footer-logo { color: var(--text); }
+html body .footer-links a { color: var(--text-sub); }
+html body .footer-links a:hover { color: var(--text); }
+html body .footer-bottom { border-color: var(--border); color: var(--text-faint); }
+
+/* ── 모바일 */
+@media (max-width: 600px) {
+  .header-inner { padding: 0 0 0 16px; height: 56px; gap: 8px; }
+  .logo-icon { display: none; }
+  .site-nav {
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding-right: 16px;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { padding: 6px 9px; font-size: .84rem; }
+  html body .nav-dropdown { display: none; }
+  html body .hero { padding: 44px 16px 36px; }
+  .search-box input { min-width: 0; font-size: .95rem; }
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+  .post-card { flex-direction: row; padding: 16px; }
+  .post-badge { width: 44px; min-width: 44px; height: 44px; font-size: 1.2rem; }
+  html body .info-table { font-size: .84rem; }
+  html body .info-table th, html body .info-table td { padding: 10px 8px; }
+}

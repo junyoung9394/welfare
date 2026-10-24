@@ -111,8 +111,8 @@ def build_user_prompt(keyword: str, cat: str, related: list[str], today: str) ->
   <meta property="og:type" content="article">
   <meta property="og:url" content="{canonical_url}">
   <meta property="og:image" content="{BASE_URL}/og-default.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="manifest" href="../manifest.json">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#1a6fc4">
