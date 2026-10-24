@@ -434,8 +434,14 @@
 <button id="back-to-top" aria-label="맨 위로" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
-// 2026 기준 중위소득 (1인~5인, 만원)
-const MEDIAN_INCOME = { 1: 239, 2: 393, 3: 505, 4: 614, 5: 719 };
+// 기준 중위소득 (1인~5인, 만원) — 보건복지부 고시
+// 2026: 1인 2,564,238 / 4인 6,494,738원, 2027: 1인 2,736,042 / 4인 6,929,885원 (2026.7.28 중앙생활보장위원회, 6.7% 인상)
+const MEDIAN_INCOME_BY_YEAR = {
+  2026: { 1: 256, 2: 420, 3: 536, 4: 649, 5: 756 },
+  2027: { 1: 274, 2: 448, 3: 572, 4: 693, 5: 806 },
+};
+const MEDIAN_YEAR = Math.min(Math.max(new Date().getFullYear(), 2026), 2027);
+const MEDIAN_INCOME = MEDIAN_INCOME_BY_YEAR[MEDIAN_YEAR];
 
 // 사용자 입력 상태
 const state = { age: null, household: null, children: 1, income: 200, members: 1 };
@@ -489,7 +495,8 @@ function updateIncomeDisplay() {
   const base = MEDIAN_INCOME[Math.min(members, 5)];
   const pct = Math.round(val / base * 100);
   const guide = document.getElementById('incomeGuide');
-  guide.innerHTML = '기준 중위소득 <strong>' + base + '만원</strong> 대비 약 <strong>' + pct + '%</strong> 수준입니다.';
+  guide.innerHTML = MEDIAN_YEAR + '년 기준 중위소득 <strong>' + base + '만원</strong> 대비 약 <strong>' + pct + '%</strong> 수준입니다.'
+    + (MEDIAN_YEAR === 2026 ? '<br><small>2027년 1월부터 기준 중위소득이 6.7% 올라 ' + MEDIAN_INCOME_BY_YEAR[2027][Math.min(members, 5)] + '만원이 됩니다.</small>' : '');
 }
 
 // 지원금 DB

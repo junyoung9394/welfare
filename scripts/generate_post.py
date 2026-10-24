@@ -1,5 +1,5 @@
 """
-Claude API를 사용해 새 복지 포스트 HTML을 자동 생성합니다.
+Gemini API(구글 AI 스튜디오)를 사용해 새 복지 포스트 HTML을 자동 생성합니다.
 
 사용법:
   python scripts/generate_post.py "청년 전세대출 2026"
@@ -7,25 +7,24 @@ Claude API를 사용해 새 복지 포스트 HTML을 자동 생성합니다.
   python scripts/generate_post.py "청년 전세대출 2026" --related "청년-월세-지원금-2026.html" "청년-주거급여-2026.html"
 
 필요 환경변수:
-  ANTHROPIC_API_KEY   Claude API 키
+  GEMINI_API_KEY      구글 AI 스튜디오 API 키
 
 선택 환경변수:
+  GEMINI_MODEL        기본값 'gemini-flash-latest'
   POST_AUTHOR         기본값 '복지모아 편집팀'
 """
 
 import argparse
+import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
+import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-try:
-    import anthropic
-except ImportError:
-    print("anthropic 패키지가 없습니다. 설치: pip install anthropic")
-    sys.exit(1)
 
 ROOT = Path(__file__).parent.parent
 POSTS_DIR = ROOT / "posts"
@@ -301,26 +300,53 @@ document.querySelectorAll('.faq-q').forEach(function(el) {{
 {template}"""
 
 
-def generate_post(keyword: str, cat: str, related: list[str]) -> str:
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
+GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+
+def call_gemini(system: str, user: str) -> str:
+    api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        print("오류: ANTHROPIC_API_KEY 환경변수가 설정되지 않았습니다.")
+        print("오류: GEMINI_API_KEY 환경변수가 설정되지 않았습니다. "
+              "GitHub 저장소 Settings → Secrets and variables → Actions 에 등록하세요.")
         sys.exit(1)
 
-    client = anthropic.Anthropic(api_key=api_key)
+    model = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+    body = {
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "generationConfig": {"maxOutputTokens": 16384, "temperature": 0.7},
+    }
+    req = urllib.request.Request(
+        GEMINI_ENDPOINT.format(model=model),
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=300) as res:
+            data = json.loads(res.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        print(f"Gemini API 오류 {e.code}: {e.read().decode('utf-8', 'ignore')[:500]}")
+        sys.exit(1)
+
+    candidates = data.get("candidates") or []
+    if not candidates:
+        print(f"Gemini 응답에 결과가 없습니다: {json.dumps(data, ensure_ascii=False)[:500]}")
+        sys.exit(1)
+    parts = candidates[0].get("content", {}).get("parts", [])
+    text = "".join(p.get("text", "") for p in parts)
+    if candidates[0].get("finishReason") not in (None, "STOP"):
+        print(f"경고: 생성이 중간에 끝났습니다 (finishReason={candidates[0].get('finishReason')})")
+    return text
+
+
+def generate_post(keyword: str, cat: str, related: list[str]) -> str:
     today = datetime.now(KST).strftime('%Y-%m-%d')
 
-    print(f"Claude API 호출 중... (키워드: {keyword})")
-    message = client.messages.create(
-        model="claude-opus-4-7",
-        max_tokens=8192,
-        system=build_system_prompt(),
-        messages=[
-            {"role": "user", "content": build_user_prompt(keyword, cat, related, today)}
-        ]
-    )
+    print(f"Gemini API 호출 중... (키워드: {keyword})")
+    text = call_gemini(build_system_prompt(), build_user_prompt(keyword, cat, related, today))
 
-    html = message.content[0].text.strip()
+    html = text.strip()
 
     # 코드 블록 래퍼 제거 (모델이 가끔 붙임)
     if html.startswith("```"):
