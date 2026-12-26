@@ -5,7 +5,7 @@ post-topics.txt에서 미생성 주제를 읽어 순서대로 포스트를 생�
   python scripts/generate_post_batch.py           # 다음 1개 생성
   python scripts/generate_post_batch.py --count 3 # 다음 3개 생성
 
-필요 환경변수: ANTHROPIC_API_KEY
+필요 환경변수: GEMINI_API_KEY
 """
 
 import argparse
@@ -60,7 +60,10 @@ def main():
     topics = load_topics()
     done = load_done()
 
-    pending = [t for t in topics if t["keyword"] not in done]
+    # 같은 슬러그의 글이 이미 있으면 건너뜀 (중복 포스트 방지)
+    pending = [t for t in topics
+               if t["keyword"] not in done
+               and not (ROOT / "posts" / f"{slugify(t['keyword'])}.html").exists()]
     if not pending:
         print("모든 주제가 생성 완료되었습니다.")
         sys.exit(0)

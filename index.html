@@ -36,8 +36,8 @@
   </script>
   <link rel="manifest" href="manifest.json">
   <link rel="alternate" type="application/rss+xml" title="복지모아 RSS" href="https://welfare.luckygrampus.com/feed.xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/ga-events.js" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8518556382646891" crossorigin="anonymous"></script>
@@ -45,26 +45,27 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8L1DP9KW1N');</script>
   <style>
     /* 히어로 아이브로우 */
-    .hero-eyebrow { font-size:0.85rem; font-weight:700; color:rgba(255,255,255,0.75); letter-spacing:0.03em; margin-bottom:8px; }
+    .hero-eyebrow { display:inline-block; font-size:0.82rem; font-weight:700; color:var(--primary); background:var(--white); box-shadow:0 0 0 1px var(--border); padding:5px 12px; border-radius:999px; margin-bottom:14px; }
     /* 탈락 이유 스트립 */
-    .rejection-strip { background:#111827; padding:36px 20px; }
+    .rejection-strip { background:var(--bg); padding:40px 20px 8px; }
     .rejection-inner { max-width:1100px; margin:0 auto; }
-    .rejection-label { display:inline-block; background:#dc2626; color:#fff; font-size:0.75rem; font-weight:700; padding:3px 10px; border-radius:4px; margin-bottom:12px; letter-spacing:0.05em; }
-    .rejection-strip h2 { color:#fff; font-size:1.15rem; font-weight:800; margin:0 0 20px; }
+    .rejection-label { display:inline-block; background:#ffeef0; color:#f04452; font-size:0.75rem; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    .rejection-strip h2 { color:var(--text); font-size:1.2rem; font-weight:800; letter-spacing:-0.02em; margin:0 0 16px; }
     .rejection-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
-    .rej-card { background:#1f2937; border:1px solid #374151; border-radius:10px; padding:16px 18px; display:flex; flex-direction:column; gap:6px; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
-    .rej-card:hover { border-color:#dc2626; background:#2d1f1f; }
-    .rej-icon { font-size:1.4rem; }
-    .rej-title { color:#f9fafb; font-weight:700; font-size:0.9rem; line-height:1.4; }
-    .rej-cta { color:#f87171; font-size:0.8rem; font-weight:600; }
+    .rej-card { background:var(--white); border:1px solid var(--border); border-radius:18px; padding:18px 20px; display:flex; flex-direction:column; gap:6px; text-decoration:none; box-shadow:var(--shadow); transition:box-shadow 0.2s,transform 0.2s; }
+    .rej-card:hover { box-shadow:var(--shadow-lg); transform:translateY(-2px); }
+    .rej-icon { width:40px; height:40px; display:grid; place-items:center; border-radius:12px; background:#ffeef0; font-size:1.2rem; margin-bottom:4px; }
+    .rej-title { color:var(--text); font-weight:700; font-size:0.95rem; line-height:1.45; letter-spacing:-0.02em; }
+    .rej-cta { color:#f04452; font-size:0.82rem; font-weight:700; }
+    @media (prefers-color-scheme: dark) { .rejection-label, .rej-icon { background:#331a1d; } .rejection-label, .rej-cta { color:#ff6b77; } }
     /* D-day 위젯 */
     .deadline-list { display:flex; flex-direction:column; gap:8px; }
-    .deadline-item { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-radius:8px; background:var(--bg); border:1px solid var(--border); }
-    .dl-name { font-size:0.82rem; font-weight:600; color:var(--text); }
-    .dl-badge { font-size:0.75rem; font-weight:800; padding:3px 9px; border-radius:20px; white-space:nowrap; }
-    .dl-badge.urgent { background:#fee2e2; color:#dc2626; }
-    .dl-badge.soon   { background:#fef3c7; color:#d97706; }
-    .dl-badge.normal { background:#dcfce7; color:#16a34a; }
+    .deadline-item { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:12px; background:var(--soft); }
+    .dl-name { font-size:0.84rem; font-weight:600; color:var(--text); }
+    .dl-badge { font-size:0.74rem; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+    .dl-badge.urgent { background:#ffeef0; color:#f04452; }
+    .dl-badge.soon   { background:#fff4dc; color:#e08600; }
+    .dl-badge.normal { background:#e5f8ed; color:#03a94d; }
     /* 네비 드롭다운 */
     .nav-dropdown { position:relative; }
     .nav-dropdown-trigger { cursor:pointer; }
@@ -73,22 +74,22 @@
     .nav-dropdown-menu a:hover { background:var(--primary-light); color:var(--primary); }
     .nav-dropdown:hover .nav-dropdown-menu { display:block; }
     /* 허브 스트립 */
-    .hub-strip { background:#f0f6ff; border-bottom:1px solid #d1e3fa; padding:20px; }
+    .hub-strip { background:var(--bg); padding:8px 20px 12px; }
     .hub-strip-inner { max-width:1100px; margin:0 auto; }
-    .hub-strip-label { font-size:0.8rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:12px; }
-    .hub-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
-    .hub-card { display:flex; flex-direction:column; align-items:center; text-align:center; text-decoration:none; background:#fff; border:1px solid #d1e3fa; border-radius:12px; padding:16px 10px; transition:all 0.2s; }
-    .hub-card:hover { border-color:var(--primary); box-shadow:0 4px 14px rgba(26,111,196,0.15); transform:translateY(-2px); }
-    .hub-card-icon { font-size:1.8rem; margin-bottom:6px; }
-    .hub-card-name { font-size:0.92rem; font-weight:800; color:var(--text); margin-bottom:3px; }
+    .hub-strip-label { font-size:0.85rem; font-weight:700; color:var(--text-sub); margin-bottom:12px; }
+    .hub-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .hub-card { display:flex; flex-direction:column; align-items:center; text-align:center; text-decoration:none; background:var(--white); border:1px solid var(--border); border-radius:18px; padding:20px 12px; box-shadow:var(--shadow); transition:box-shadow 0.2s,transform 0.2s; }
+    .hub-card:hover { box-shadow:var(--shadow-lg); transform:translateY(-2px); }
+    .hub-card-icon { width:52px; height:52px; display:grid; place-items:center; border-radius:16px; background:var(--primary-light); font-size:1.6rem; margin-bottom:10px; }
+    .hub-card-name { font-size:0.95rem; font-weight:700; color:var(--text); margin-bottom:3px; letter-spacing:-0.02em; }
     .hub-card-desc { font-size:0.76rem; color:var(--text-sub); }
-    @media(max-width:600px){ .hub-cards { grid-template-columns:repeat(2,1fr); } .nav-dropdown-menu { left:auto; right:0; transform:none; } }
+    @media (max-width:600px) { .hub-cards { grid-template-columns:repeat(2,1fr); } }
     /* 계산기 사이드바 카드 */
-    .calc-promo { background:linear-gradient(135deg,#0f4c8a,#1a6fc4); color:#fff; border:none !important; }
+    .calc-promo { background:var(--primary); color:#fff; border:none !important; }
     .calc-promo .sidebar-title { color:#fff; border-color:rgba(255,255,255,0.2) !important; }
-    .calc-promo p { font-size:0.82rem; opacity:0.88; margin-bottom:12px; line-height:1.6; }
-    .calc-promo a { display:block; text-align:center; background:#fff; color:#1a6fc4; font-weight:800; padding:9px; border-radius:8px; font-size:0.88rem; }
-    .calc-promo a:hover { background:#e8f1fc; }
+    .calc-promo p { font-size:0.84rem; opacity:0.9; margin-bottom:14px; line-height:1.6; }
+    .calc-promo a { display:block; text-align:center; background:#fff; color:#1b64da; font-weight:700; padding:12px; border-radius:12px; font-size:0.9rem; }
+    .calc-promo a:hover { background:#e8f3ff; }
   </style>
 <script defer src="/site-analytics.js"></script>
 </head>
