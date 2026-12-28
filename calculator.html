@@ -585,7 +585,12 @@ const BENEFITS_DB = [
       const base = MEDIAN_INCOME[Math.min(s.members, 5)];
       return s.income <= base * 0.48;
     },
-    amountFn: s => ({ num: '서울 기준 최대 월 33만원', period: '매월', total: '지역·가구원 수에 따라 상이' }),
+    // 서울(1급지) 기준임대료 1~5인, 만원 (국토교통부 고시)
+    amountFn: s => {
+      const cap = { 2026: [0, 36.9, 41.4, 49.2, 57.1, 59.1], 2027: [0, 38.1, 43.1, 51.4, 59.6, 61.8] };
+      const n = Math.min(s.members, 5);
+      return { num: '서울 ' + n + '인 기준 최대 월 ' + (cap[MEDIAN_YEAR] || cap[2027])[n] + '만원', period: '매월', total: MEDIAN_YEAR + '년 기준, 지역·가구원 수에 따라 상이' };
+    },
     highlight: false
   },
   {

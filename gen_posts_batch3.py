@@ -92,7 +92,7 @@ make_post(
       <div class="step"><div class="step-num">2</div><div class="step-content"><strong>현장 조사</strong><span>담당자가 가정을 방문하여 설치 필요 항목 확인 및 공사 계획 수립</span></div></div>
       <div class="step"><div class="step-num">3</div><div class="step-content"><strong>공사 진행</strong><span>지자체 또는 협력 업체에서 시공. 완료 후 잔금 정산 및 자부담 납부</span></div></div>
     </div>
-    <div class="highlight-box"><strong>💡 주거급여 수선유지급여도 함께 확인:</strong> 기초수급자(주거급여 수급자)는 주거급여의 '수선유지급여'로 주택 보수비용(최대 1,241만원)을 별도로 지원받을 수 있습니다.</div>""",
+    <div class="highlight-box"><strong>💡 주거급여 수선유지급여도 함께 확인:</strong> 기초수급자(주거급여 수급자)는 주거급여의 '수선유지급여'로 주택 보수비용(최대 1,601만원)을 별도로 지원받을 수 있습니다.</div>""",
     faq_items=[
         ("임차(전세·월세) 거주 장애인도 신청할 수 있나요?", "임차 거주자도 신청 가능합니다. 다만 집주인의 동의가 필요하며, 설치 후 임대차 계약 종료 시 원상복구 문제가 있을 수 있습니다. 사전에 담당자와 상의하세요."),
         ("이미 설치된 편의시설은 지원받을 수 없나요?", "기존 설치분은 소급 지원이 되지 않습니다. 추가로 필요한 항목이 있다면 신규 신청을 하세요."),
