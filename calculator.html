@@ -54,7 +54,7 @@
       {
         "@type": "Question",
         "name": "기초연금은 누가 받을 수 있나요?",
-        "acceptedAnswer": {"@type": "Answer", "text": "만 65세 이상이면서 소득인정액이 선정 기준액(단독 약 213만원, 부부 약 340만원) 이하인 분이 받을 수 있습니다. 소득 하위 70%가 대상이며 최대 월 334,810원(단독)을 지급합니다."}
+        "acceptedAnswer": {"@type": "Answer", "text": "만 65세 이상이면서 소득인정액이 선정 기준액(단독 247만원, 부부 395만 2천원) 이하인 분이 받을 수 있습니다. 소득 하위 70%가 대상이며 2026년 최대 월 349,700원(단독)을 지급합니다."}
       }
     ]
   }
@@ -611,14 +611,14 @@ const BENEFITS_DB = [
     icon: '👴', name: '기초연금', url: 'posts/기초연금-신청-방법-2026.html',
     desc: '만 65세 이상 소득 하위 70%',
     condition: s => s.age === 'senior' && s.income <= 300,
-    amountFn: s => ({ num: '단독 최대 월 334,810원', period: '매월', total: '부부 최대 535,680원' }),
+    amountFn: s => ({ num: '단독 최대 월 349,700원', period: '매월', total: '부부 최대 559,520원' }),
     highlight: true
   },
   {
     icon: '♿', name: '장애인연금', url: 'posts/장애인연금-신청-자격-2026.html',
     desc: '중증장애인 소득 보전',
     condition: s => s.household === 'disabled' && s.income <= 300,
-    amountFn: s => ({ num: '월 최대 40만원', period: '매월', total: '기초급여+부가급여' }),
+    amountFn: s => ({ num: '월 최대 439,700원', period: '매월', total: '기초급여+부가급여' }),
     highlight: true
   },
   {
